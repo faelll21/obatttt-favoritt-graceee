@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Gracee 🤍</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body{
+  background: linear-gradient(135deg, #d8a7b1, #f5c6cc, #f9e3e6);
+  color:#5a3a3a;
+  overflow:hidden;
+}
+
+/* BACKGROUND */
+body::before{
+  content:"";
+  position:absolute;
+  width:200%;
+  height:200%;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.4), transparent 60%);
+  animation:moveBg 18s linear infinite;
+}
+
+@keyframes moveBg{
+  from{transform:translate(0,0);}
+  to{transform:translate(-120px,-120px);}
+}
+
+/* PAGE */
+.page{
+  position:absolute;
+  width:100%;
+  height:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  opacity:0;
+  transform:translateY(20px) scale(1.02);
+  transition:all 0.7s cubic-bezier(.22,1,.36,1);
+  pointer-events:none;
+}
+
+.page.active{
+  opacity:1;
+  transform:translateY(0) scale(1);
+  pointer-events:auto;
+}
+
+/* GLASS */
+.glass{
+  background: rgba(255,255,255,0.25);
+  backdrop-filter: blur(30px);
+  border-radius:28px;
+  padding:28px;
+  width:90%;
+  max-width:340px;
+  box-shadow: 
+    0 25px 80px rgba(120,60,80,0.25),
+    inset 0 1px 0 rgba(255,255,255,0.5);
+}
+
+/* TEXT */
+.title{
+  font-size:22px;
+  margin-bottom:20px;
+  text-align:center;
+  line-height:1.4;
+  animation:fadeUp 1s ease;
+}
+
+/* BUTTON */
+button{
+  width:100%;
+  padding:13px;
+  margin-top:10px;
+  border:none;
+  border-radius:16px;
+  background: rgba(255,255,255,0.8);
+  color:#b06a7a;
+  font-weight:600;
+  box-shadow:0 8px 20px rgba(0,0,0,0.12);
+  transition:all 0.25s ease;
+}
+
+button:hover{
+  transform:translateY(-2px);
+}
+
+button:active{
+  transform:scale(0.93);
+  filter:brightness(0.95);
+}
+
+/* CONTENT */
+.content{
+  margin-top:15px;
+  font-size:14px;
+  line-height:1.6;
+  opacity:0;
+  transform:translateY(10px);
+  transition:0.3s;
+}
+
+/* LOVE */
+#love{
+  position:absolute;
+  width:100%;
+  height:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  background: linear-gradient(135deg, #e6b8c0, #f7d6da);
+  backdrop-filter: blur(20px);
+  opacity:0;
+  pointer-events:none;
+  transform:scale(1.1);
+  transition:0.5s ease;
+}
+
+#love.active{
+  opacity:1;
+  pointer-events:auto;
+  transform:scale(1);
+}
+
+.loveText{
+  font-size:36px;
+  font-weight:600;
+  animation:pop 0.8s ease;
+}
+
+@keyframes pop{
+  0%{transform:scale(0.7); opacity:0;}
+  100%{transform:scale(1); opacity:1;}
+}
+
+/* FLOAT */
+.float{
+  position:fixed;
+  top:-10px;
+  font-size:18px;
+  animation:fall linear forwards;
+  opacity:0.9;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh);
+    opacity:0;
+  }
+}
+
+/* ANIM */
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="p1" class="page active">
+  <div class="glass">
+    <div class="title">for graceeeyyy 🤍<br>with love</div>
+    <button onclick="nextPage()">tap to open ✨</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="p2" class="page">
+  <div class="glass">
+    <button onclick="show('do')">Do & Don't 💊</button>
+    <button onclick="show('letter')">Letter 💌</button>
+    <button onclick="hug()">Peluk Virtual 🤗</button>
+    <button onclick="love()">Pencet Aku ❤️</button>
+    <div id="content" class="content"></div>
+  </div>
+</div>
+
+<!-- LOVE -->
+<div id="love">
+  <div class="loveText">I LOVEEE YOUUU 🤍</div>
+  <button onclick="after()">tap lagi 🫶</button>
+  <div id="afterText" style="display:none; margin-top:10px;">
+    akuu sayanggg sekaliii sama kamu graceee 🤍
+  </div>
+</div>
+
+<script>
+
+/* PAGE */
+function nextPage(){
+  document.getElementById("p1").classList.remove("active");
+  document.getElementById("p2").classList.add("active");
+}
+
+/* CONTENT */
+function show(type){
+  let c=document.getElementById("content");
+  c.style.opacity=0;
+
+  setTimeout(()=>{
+    if(type==="do"){
+      c.innerHTML=`
+💗 DO:<br>
+- istirahatt yang cukup yaa cantikk 🤍<br>
+- banyakk minum air hangat biar badan kamu enakan<br>
+- makan teratur yaa walaupunn lagi ga mood (usahain yaa 🥺)<br>
+- minum sangobion / vitamin c yaa<br>
+- ceritaa ke akuuu kalau lagi sakit atau ga nyaman<br>
+- manjaaaaa ke akuuuuuu 🤗<br>
+- ingettt rafaelll terusss 😤<br><br>
+
+💔 DON'T:<br>
+- jangannn terlalu capekkk yaaa<br>
+- jangan nahan sakit sendiriannn<br>
+- jangan telat makannn<br>
+- jangann ovt sendirian... ceritainn ke akuu yaaa 🤍`;
+    }
+
+    if(type==="letter"){
+      c.innerHTML=`
+haiii kesayangankuuu 🤍<br><br>
+
+aku cuma mau gracee tauu,<br>
+kalo misal grace lagi lemess atau lagi ga fit...<br>
+bilangg ajaa ke akuu yaaa,<br>
+nantii akuu sayanggg-sayanggg dehhhh 🤗<br><br>
+
+aku tauuu red days itu ga gampangg,<br>
+tapii akuu percayaa kamuuu bisaaa kokk lawan rasa sakit ituuu 🤍<br>
+dan kalo mau bersandar,<br>
+selalu ada akuu okeiii?<br><br>
+
+akuu mungkinnn ga bisaaa buat banyakk ceyyy...<br>
+tapiii dengannn cintaa yang aku tuangkann di coding inii,<br>
+semogaaa bisaa buat harimu jadii lebihh baikk lagiii 🤍<br><br>
+
+akuu udahhh doainn kamu,<br>
+dan dalam nama Yesus kamuu baikannn 🤍<br><br>
+
+i'll always lovee youu ceyyyy 🤍`;
+    }
+
+    c.style.opacity=1;
+  },150);
+}
+
+/* SPAWN */
+function spawn(arr,count){
+  for(let i=0;i<count;i++){
+    setTimeout(()=>{
+      let el=document.createElement("div");
+      el.className="float";
+      el.innerText=arr[Math.floor(Math.random()*arr.length)];
+      el.style.left=Math.random()*100+"vw";
+      el.style.animationDuration=(Math.random()*2+2)+"s";
+      document.body.appendChild(el);
+      setTimeout(()=>el.remove(),4000);
+    }, i*40);
+  }
+}
+
+/* HUG */
+function hug(){
+  spawn(["🤗","💖","💗","💞"],30);
+}
+
+/* LOVE */
+function love(){
+  document.getElementById("love").classList.add("active");
+  spawn(["❤️","💓","💞"],40);
+}
+
+/* AFTER */
+function after(){
+  document.getElementById("afterText").style.display="block";
+}
+
+/* SWIPE */
+let startX=0;
+document.addEventListener("touchstart",e=>startX=e.touches[0].clientX);
+document.addEventListener("touchend",e=>{
+  let endX=e.changedTouches[0].clientX;
+  if(startX-endX>50) nextPage();
+});
+
+</script>
+
+</body>
+</html>
